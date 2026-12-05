@@ -123,8 +123,10 @@ html.lenis{scroll-behavior:auto}
   .hero-copy .location,.booking{animation-delay:80ms}
   .booking:focus-within{animation:none}
   @keyframes hero-word-in{from{opacity:0;transform:translateY(.3em);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  @keyframes hero-mobile-text-in{from{opacity:0}to{opacity:1}}
   @keyframes hero-copy-in{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
   @media(max-width:600px){
+    .hero-word,.hero-copy p{animation-name:hero-mobile-text-in}
     .card.is-awaiting-reveal:not(:focus-within){opacity:0}
   }
   .stays .is-revealed:not(:focus-within){animation:section-enter .68s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms) both}
