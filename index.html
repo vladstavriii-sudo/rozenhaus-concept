@@ -94,7 +94,16 @@ dialog{border:0;border-radius:27px;padding:9px;width:min(610px,calc(100% - 30px)
 }
 @media(max-width:1050px){.wrap{width:calc(100% - 48px)}.hero{padding-inline:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:780px){.booking{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{width:calc(100% - 30px)}.top{padding-top:14px}.hero{padding:93px 15px 20px;background-position:60% center}.hero-copy{padding:0 7px}.hero-copy p{font-size:14px}.booking{margin-top:36px;border-radius:17px}.stays{padding-top:30px}}
-@media(max-width:440px){.booking{gap:7px;padding:8px}.field{grid-template-columns:minmax(0,1fr);padding:10px 9px}.field-icon{display:none}.field label{font-size:15px}.primary{padding:8px;font-size:12px;gap:5px}.primary .icon{width:15px}.grid{gap:8px}.card{padding:5px;border-radius:16px}.card-image{border-radius:12px}.card-body{padding:9px 4px 4px}.card h3{font-size:16px}.chip{padding:4px 5px}.view{font-size:11px;padding-block:5px}.count{font-size:11px}.section-head{gap:7px}.selection{font-size:13px}}
+.date-control{position:relative}
+.date-hint{display:none}
+@media(max-width:600px){
+  .date-control input{display:block;-webkit-appearance:none;appearance:none}
+  .date-control input::-webkit-date-and-time-value{text-align:left;margin:0}
+  .date-control input::-webkit-calendar-picker-indicator{opacity:0}
+  .date-control.is-empty input{color:transparent}
+  .date-control.is-empty .date-hint{display:block;position:absolute;inset:0 auto 0 0;align-content:center;color:var(--muted);font-size:14px;pointer-events:none}
+}
+@media(max-width:440px){.booking{gap:7px;padding:8px}.field{grid-template-columns:auto minmax(0,1fr);gap:7px;padding:10px 8px}.field-icon{width:26px;height:26px;border-radius:8px}.field-icon .icon{width:15px;height:15px}.field label{font-size:15px}.primary{padding:8px;font-size:12px;gap:5px}.primary .icon{width:15px}.grid{gap:8px}.card{padding:5px;border-radius:16px}.card-image{border-radius:12px}.card-body{padding:9px 4px 4px}.card h3{font-size:16px}.chip{padding:4px 5px}.view{font-size:11px;padding-block:5px}.count{font-size:11px}.section-head{gap:7px}.selection{font-size:13px}}
 html.lenis{scroll-behavior:auto}
 @media(prefers-reduced-motion:no-preference){
   .booking,dialog[open]{animation:enter .48s cubic-bezier(.2,.65,.3,1) both}
@@ -170,8 +179,8 @@ html.lenis body {
       <p>Private apartments in the heart of the city.</p>
     </div>
     <form class="booking" id="booking" novalidate>
-      <div class="field"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg></span><div><label for="arrival">Check-in</label><input id="arrival" type="date" required aria-describedby="error"></div></div>
-      <div class="field"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg></span><div><label for="departure">Check-out</label><input id="departure" type="date" required aria-describedby="error"></div></div>
+      <div class="field"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg></span><div><label for="arrival">Check-in</label><div class="date-control is-empty"><input id="arrival" type="date" required aria-describedby="error"><span class="date-hint" aria-hidden="true">Add date</span></div></div></div>
+      <div class="field"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg></span><div><label for="departure">Check-out</label><div class="date-control is-empty"><input id="departure" type="date" required aria-describedby="error"><span class="date-hint" aria-hidden="true">Add date</span></div></div></div>
       <div class="field"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#guests"></use></svg></span><div><label for="guests-count">Guests</label><select id="guests-count"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></div></div>
       <button class="primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#search"></use></svg>Check availability</button>
       <p class="error" id="error" role="alert" hidden></p>
@@ -518,6 +527,14 @@ if (!tutorialSeen && firstCard && mobileTutorial.matches) {
   hints[1].addEventListener('animationend', finishTutorial, { once: true });
   firstCard.addEventListener('click', finishTutorial, { once: true });
   tutorialObserver.observe(firstCard);
+}
+
+for (const dateInput of [arrival, departure]) {
+  const updateDateHint = () => dateInput.parentElement.classList.toggle('is-empty', !dateInput.value);
+  dateInput.addEventListener('input', updateDateHint);
+  dateInput.addEventListener('change', updateDateHint);
+  window.addEventListener('pageshow', updateDateHint);
+  updateDateHint();
 }
 
 arrival.addEventListener('input', () => {
