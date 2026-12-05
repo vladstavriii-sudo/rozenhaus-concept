@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f7">
+<title>Rozenhaus — Montréal Apartments</title>
+<style>
+:root{color-scheme:light;--ink:#171717;--muted:#595550;--ground:#faf9f7;--action:#171717;--surface:#f0eeea;--line:#e6e2dc;--accent:#b84b13;--hero:url('https://bookingenginecdn.hostaway.com/listing/56236-221519-KAKw8MFAYf99Gjq1KvSXdmg1D4Z-S-iAqpu8IfxD4TA-697ed0c0aba78?format=webp&quality=85&v=2&width=1920')}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.5 "Inter",system-ui,sans-serif}button,input,select{font:inherit;color:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b84b13;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1360px,calc(100% - 88px));margin:auto}.icon{width:19px;height:19px;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.top{position:absolute;z-index:2;inset:0 0 auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between}
+.brand,.menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:0;border-radius:14px;background:#fff;color:var(--ink)}
+.brand{width:161px;height:48px;background:transparent}.brand img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.3);filter:drop-shadow(0 1px 3px #0008)}
+.menu-toggle{width:48px}.menu-toggle:hover{background:#eee}.menu-toggle .icon{width:23px;height:23px}
+.menu-toggle[aria-expanded="false"] .menu-close,.menu-toggle[aria-expanded="true"] .menu-open{display:none}
+.site-menu{position:absolute;top:calc(100% + 10px);right:0;width:min(350px,100%);display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transform:translateY(-8px);transition:grid-template-rows .24s ease,opacity .2s ease,transform .24s ease,visibility .24s;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 16px 42px #0003}
+.site-menu.is-open{grid-template-rows:1fr;visibility:visible;opacity:1;transform:none}.site-menu-inner{min-height:0;overflow:hidden}
+.site-menu-links{padding:8px}.site-menu a{min-height:49px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border-radius:10px;font-weight:650}.site-menu a:hover{background:#f2f1ee}.site-menu a:first-child .icon{color:var(--accent)}
+.chip,.location{display:inline-flex;align-items:center;gap:8px}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:106px max(44px,calc((100% - 1360px)/2)) 45px;isolation:isolate;color:#fff;background:linear-gradient(90deg,rgba(12,11,10,.79),rgba(16,14,12,.46) 48%,rgba(17,15,12,.10) 90%),var(--hero) center 52%/cover,#38332e}.hero-copy{max-width:620px}.location{background:#ffffff25;backdrop-filter:blur(12px);border:1px solid #ffffff50;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:550}.location .icon{width:15px;height:15px;color:#ffad79}h1,h2,h3,p{margin:0}h1{font-size:clamp(54px,6.1vw,96px);font-weight:550;letter-spacing:-.08em;line-height:.98;margin:19px 0 15px}h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.065em}.hero-copy p{font-size:16px;color:#f6f7f2}
+.booking{position:relative;width:100%;margin-top:33px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1.1fr)) minmax(0,.85fr) minmax(0,1fr);gap:10px;background:#fff;border-radius:23px;color:var(--ink);box-shadow:0 10px 40px #101e2235}.field{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;border-radius:15px;background:#f5f3f0;padding:12px 15px}.field-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#ebe8e3;color:var(--action)}.field label{display:block;font-size:16px;font-weight:700;line-height:1.3}.field input,.field select{background:transparent;border:none;width:100%;min-width:0;padding:2px 0;font-size:16px;color:var(--muted);height:28px}.field input:invalid:not(:focus){color:var(--muted)}.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:15px;padding:12px 19px;background:var(--action);color:white;font-weight:650;min-height:48px}.primary:hover{background:#34312f}.error{grid-column:1/-1;color:#a52a28;font-size:13px;padding:0 8px 3px}
+.stays{padding:42px 0 48px;scroll-margin-top:22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}.section-head h2{font-size:clamp(32px,3.8vw,52px);font-weight:620;letter-spacing:-.073em;line-height:1.1}.count{background:var(--surface);border-radius:99px;padding:6px 12px;color:var(--action);white-space:nowrap;font-size:12px;font-weight:650}.selection{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px;padding:12px 15px;border-radius:15px;background:var(--surface)}.selection small{display:block;color:var(--muted)}.selection a{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{display:flex;flex-direction:column;min-width:0;padding:8px;border:1px solid var(--line);border-radius:23px;background:#fff;transition:box-shadow .2s,transform .2s}.card:hover{box-shadow:0 10px 25px #17262010;transform:translateY(-3px)}.card-image{width:100%;aspect-ratio:1.38;display:block;object-fit:cover;background:var(--surface);border-radius:16px}.card-body{display:flex;flex:1;flex-direction:column;padding:13px 7px 6px}.area{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:4px}.area .icon{width:13px;height:13px}.card h3{font-size:19px;font-weight:650;letter-spacing:-.045em;line-height:1.17;margin:5px 0 12px}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}.chip{padding:5px 8px;border-radius:8px;color:var(--action);background:var(--surface);font-size:11px;font-weight:650;gap:5px}.chip .icon{width:14px;height:14px}.view{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:42px;padding:7px 9px;border:1px solid var(--line);border-radius:11px;background:#fff;font-weight:650;font-size:13px;text-align:left}.view{transition:background-color .2s ease,border-color .2s ease,color .2s ease}.view:hover,.view:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff}.view .icon{width:16px;height:16px} .card-media{position:relative}
+.card-rating,.card-like{position:absolute;top:10px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:rgba(38,60,74,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-shadow:0 1px 3px #0007}
+.card-rating{left:10px;gap:4px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap}
+.card-rating .icon{width:14px;height:14px;color:#ffd34d;fill:currentColor}
+.card-review-count{color:#fff;font-weight:500}
+.card-like{right:10px;width:44px;border:0;border-radius:50%;transition:background .18s ease,scale .18s ease}
+.card-like:hover{background:rgba(38,60,74,.51)}
+.card-like:active{scale:.93}
+.card-like[aria-pressed="true"] .icon{color:#ff203b;fill:currentColor}
+.card-rating-toggle{display:none}
+@media(max-width:600px){
+  .card-rating-static{display:none}
+  .card-rating-toggle{display:inline-flex;top:6px;left:6px;min-width:36px;min-height:36px;padding:0 8px;border:0}
+  .card-rating-toggle .icon{width:12px;height:12px}
+  .card-rating-toggle[aria-expanded="false"] .rating-details{display:none}
+  .card-like{top:6px;right:6px;width:36px;min-height:36px}
+  .card-like .icon{width:16px;height:16px}
+  .card-media:has(.card-rating-toggle[aria-expanded="true"]) .card-like{visibility:hidden}
+  .card .chips{flex-direction:column;align-items:flex-start;margin-top:auto;margin-bottom:8px}
+  .card .view{margin-top:0;padding-inline:12px 8px}
+}
+.tap-hint{display:none;pointer-events:none}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+  .card.is-teaching .tap-hint{display:grid;position:absolute;z-index:2;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #fff9;background:#17151399;color:#fff;box-shadow:0 3px 14px #0003;animation:tap-hint 1.65s ease both}
+  .tap-hint-star{top:26px;left:28px}
+  .card.is-teaching .tap-hint-view{right:12px;bottom:3px;animation-delay:1.55s}
+  .card.is-teaching{position:relative}
+  @keyframes tap-hint{
+    0%{opacity:0;translate:9px 10px}
+    22%,45%{opacity:.82;translate:0 0;scale:1}
+    55%{opacity:1;scale:.84}
+    70%{opacity:.82;scale:1}
+    100%{opacity:0;translate:3px 4px}
+  }
+}
+.foot{background:#171513;color:#faf8f4}
+.foot-main{display:grid;grid-template-columns:1.6fr 1fr 1.15fr;gap:32px;padding:52px 0 42px}
+.foot-logo{font:600 clamp(38px,5vw,68px)/1 Georgia,serif;letter-spacing:-.07em}
+.foot-location{margin-top:12px;color:#c4bbb1;font-size:14px}
+.foot-links{display:grid;align-content:start;justify-items:start;gap:8px}
+.foot-heading{font-size:13px;font-weight:650;color:#ffad79;margin:4px 0}
+.foot a{text-underline-offset:4px;overflow-wrap:anywhere}
+.foot a:hover{text-decoration:underline}
+.foot-base{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid #ffffff25;padding:12px 64px 12px 0;color:#c4bbb1;font-size:12px}
+.foot-base a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.foot-base .icon{width:15px;height:15px;rotate:-90deg}
+.chat{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:5}
+.chat-toggle{display:grid;place-items:center;margin-left:auto;width:54px;height:54px;border:0;border-radius:50%;background:#c4511c;color:white;box-shadow:0 6px 22px #0004}
+.chat-toggle:hover{background:#a73d0d}.chat-toggle .icon{width:24px;height:24px}
+.chat-toggle[aria-expanded="false"] .chat-close,.chat-toggle[aria-expanded="true"] .chat-icon{display:none}
+.chat-panel{position:absolute;right:0;bottom:calc(100% + 12px);width:min(330px,calc(100vw - 40px));max-height:calc(100dvh - 106px);overflow:auto;border:1px solid var(--line);border-radius:19px;background:#fff;box-shadow:0 12px 40px #0003}
+.chat-panel h2{padding:16px 18px;background:#171513;color:#fff;font-size:17px}
+.chat-body{display:grid;gap:12px;padding:16px 18px 18px}.chat-body p{color:var(--muted)}
+.chat-body .primary{justify-content:space-between}.chat-phone{text-align:center;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.foot-main{grid-template-columns:1fr 1fr;gap:25px 14px;padding:36px 0 28px}.foot-brand{grid-column:1/-1}.foot-links{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.chat:not([hidden]),.chat-panel:not([hidden]){animation:enter .22s ease-out both}}
+
+dialog{border:0;border-radius:27px;padding:9px;width:min(610px,calc(100% - 30px));max-height:calc(100dvh - 28px);overflow:auto;background:#fff;color:var(--ink);box-shadow:0 20px 70px #15251c4d}dialog::backdrop{background:#111c16aa;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}.detail-image{width:100%;height:clamp(160px,35dvh,290px);object-fit:cover;display:block;border-radius:20px;background:var(--surface)}.close{position:absolute;top:17px;right:17px;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 3px 12px #0002}.close:hover{background:var(--surface)}.detail{padding:17px 17px 15px}.detail h2{font-size:clamp(26px,5vw,39px);line-height:1.08;letter-spacing:-.065em;margin:4px 0 12px}.detail p{color:var(--muted);margin:0 0 15px}.detail .selection{display:block}.detail .primary{width:100%}
+.card-rating,.card-like,.detail-badge{background:#ffffff25;border:1px solid #ffffff50;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.detail-media{position:relative}
+.detail-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 12px;border-radius:99px;color:white;font-size:13px;font-weight:650;text-shadow:0 1px 3px #0009;background:#25252566}
+.detail-controls{position:absolute;top:10px;left:10px;display:flex;gap:7px}
+.detail-controls .icon{width:16px;height:16px}
+#detail-rating .icon{color:#ffd34d;fill:currentColor}
+#detail-like[aria-pressed="true"] .icon{color:#ff203b;fill:currentColor}
+.detail-rate{position:absolute;right:10px;bottom:10px}
+.detail #detail-chips{gap:7px}
+.detail .chip{font-size:13px;padding:7px 10px}
+@media(max-width:600px){
+  dialog#apartment{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:calc(100dvh - 8px);padding:7px 7px max(7px,env(safe-area-inset-bottom));border-radius:24px 24px 0 0;overscroll-behavior:contain}
+  .detail-image{height:clamp(240px,49dvh,520px);border-radius:18px}
+  .detail{padding:18px 14px}
+}
+@media(max-width:1050px){.wrap{width:calc(100% - 48px)}.hero{padding-inline:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.booking{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{width:calc(100% - 30px)}.top{padding-top:14px}.hero{padding:93px 15px 20px;background-position:60% center}.hero-copy{padding:0 7px}.hero-copy p{font-size:14px}.booking{margin-top:36px;border-radius:17px}.stays{padding-top:30px}}
+@media(max-width:440px){.booking{gap:7px;padding:8px}.field{grid-template-columns:minmax(0,1fr);padding:10px 9px}.field-icon{display:none}.field label{font-size:15px}.primary{padding:8px;font-size:12px;gap:5px}.primary .icon{width:15px}.grid{gap:8px}.card{padding:5px;border-radius:16px}.card-image{border-radius:12px}.card-body{padding:9px 4px 4px}.card h3{font-size:16px}.chip{padding:4px 5px}.view{font-size:11px;padding-block:5px}.count{font-size:11px}.section-head{gap:7px}.selection{font-size:13px}}
+html.lenis{scroll-behavior:auto}
+@media(prefers-reduced-motion:no-preference){
+  .booking,dialog[open]{animation:enter .48s cubic-bezier(.2,.65,.3,1) both}
+  .hero-word{display:inline-block;animation:hero-word-in 680ms cubic-bezier(.22,1,.36,1) var(--word-delay) both}
+  .hero-copy .location,.hero-copy p{animation:hero-copy-in 680ms cubic-bezier(.22,1,.36,1) both}
+  .hero-copy p{animation-delay:1100ms}
+  .hero-copy .location,.booking{animation-delay:80ms}
+  .booking:focus-within{animation:none}
+  @keyframes hero-word-in{from{opacity:0;transform:translateY(.3em);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  @keyframes hero-copy-in{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  .stays .is-revealed:not(:focus-within){animation:section-enter .68s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms) both}
+  .section-head > :nth-child(2){--reveal-delay:65ms}
+  .card:nth-child(4n+2){--reveal-delay:65ms}
+  .card:nth-child(4n+3){--reveal-delay:130ms}
+  .card:nth-child(4n){--reveal-delay:195ms}
+  @keyframes section-enter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+  @keyframes enter{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Lenis 1.3.27 */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+</style>
+</head>
+<body id="top">
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="Rozenhaus home">
+    <img alt="Rozenhaus" src="https://bookingenginecdn.hostaway.com/account/attachment/56236-47VekKZOo6ACAgiFJ0bV5ld53QmNomzP1tQ14P8uAP0-6b0529b3eb8ce?width=300&amp;quality=70&amp;format=webp&amp;v=2">
+  </a>
+  <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false">
+    <svg class="icon menu-open" aria-hidden="true"><use href="#burger"></use></svg>
+    <svg class="icon menu-close" aria-hidden="true"><use href="#close"></use></svg>
+  </button>
+  <nav class="site-menu" id="site-menu" aria-label="Main navigation" inert>
+    <div class="site-menu-inner"><div class="site-menu-links">
+      <a href="#booking">Reserve Your Suite <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+      <a href="https://www.rozenhaus.com/about-us">About Us <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+      <a href="https://www.rozenhaus.com/pages/hotels-">Hotels <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+      <a href="#stays">Available Suites &amp; Condos <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+    </div></div>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <div class="hero-copy">
+      <span class="location"><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Montréal, Canada</span>
+      <h1 id="headline"><span class="hero-word" style="--word-delay:80ms">Make</span> <span class="hero-word" style="--word-delay:145ms">yourself</span><br><span class="hero-word" style="--word-delay:210ms">at</span> <span class="hero-word" style="--word-delay:275ms">home</span> <span class="hero-word" style="--word-delay:340ms">in</span> <em class="hero-word" style="--word-delay:405ms">Montréal.</em></h1>
+      <p>Private apartments in the heart of the city.</p>
+    </div>
+    <form class="booking" id="booking" novalidate>
+      <div class="field"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg></span><div><label for="arrival">Check-in</label><input id="arrival" type="date" required aria-describedby="error"></div></div>
+      <div class="field"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#calendar"></use></svg></span><div><label for="departure">Check-out</label><input id="departure" type="date" required aria-describedby="error"></div></div>
+      <div class="field"><span class="field-icon"><svg class="icon" aria-hidden="true"><use href="#guests"></use></svg></span><div><label for="guests-count">Guests</label><select id="guests-count"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></div></div>
+      <button class="primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#search"></use></svg>Check availability</button>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+  </section>
+  <section class="wrap stays" id="stays" aria-labelledby="stays-heading">
+    <div class="section-head"><h2 id="stays-heading" tabindex="-1">Explore our stays</h2><span class="count" id="apartment-count"></span></div>
+    <div class="selection" id="selection" hidden><div><strong id="summary"></strong><small>Demo search. Check live availability on the listing.</small></div><a href="#booking">Edit search</a></div>
+    <div class="grid" id="apartments"></div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-main">
+    <div class="foot-brand"><a class="foot-logo" href="#top">Rozenhaus</a><p class="foot-location">Montréal, Canada</p></div>
+    <nav class="foot-links" aria-label="Footer navigation">
+      <h2 class="foot-heading">Explore</h2>
+      <a href="#booking">Reserve Your Suite</a>
+      <a href="#stays">Explore Apartments</a>
+      <a href="https://www.rozenhaus.com/privacy-policy">Privacy Policy</a>
+    </nav>
+    <div class="foot-links">
+      <h2 class="foot-heading">Reservations</h2>
+      <a href="mailto:reservations@rozenhaus.com">reservations@rozenhaus.com</a>
+      <a href="tel:+18447077776">+1 844 707 7776</a>
+      <a href="https://www.rozenhaus.com/contact-us">Contact Us</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>Booking concept</span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+  </div>
+</footer>
+<div class="chat" hidden>
+  <button type="button" class="chat-toggle" aria-label="Message Rozenhaus" aria-expanded="false" aria-controls="chat-panel">
+    <svg class="icon chat-icon" aria-hidden="true"><use href="#message"></use></svg>
+    <svg class="icon chat-close" aria-hidden="true"><use href="#close"></use></svg>
+  </button>
+  <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" data-lenis-prevent hidden>
+    <h2 id="chat-title">Rozenhaus Reservations</h2>
+    <div class="chat-body">
+      <p>Have a question about your stay? Get in touch with our reservations team.</p>
+      <a class="primary" href="mailto:reservations@rozenhaus.com">Email reservations <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+      <a class="chat-phone" href="tel:+18447077776">Call +1 844 707 7776</a>
+    </div>
+  </section>
+</div>
+<dialog data-lenis-prevent id="apartment" aria-labelledby="detail-title">
+  <div class="detail-media">
+    <img class="detail-image" id="detail-image" alt="">
+    <div class="detail-controls">
+      <span class="detail-badge" id="detail-rating"></span>
+      <button class="detail-badge" id="detail-like" type="button" aria-label="Favorite apartment" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#heart"></use></svg></button>
+    </div>
+    <a class="detail-badge detail-rate" id="detail-rate" target="_blank" rel="noopener noreferrer">Check nightly rate <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a>
+  </div>
+  <button type="button" class="close" aria-label="Close apartment details" autofocus><svg class="icon" aria-hidden="true"><use href="#close"></use></svg></button>
+  <div class="detail">
+    <span class="area"><svg class="icon" aria-hidden="true"><use href="#pin"></use></svg>Downtown Montréal</span>
+    <h2 id="detail-title"></h2>
+    <div id="detail-chips" class="chips"></div>
+    <p id="detail-copy"></p>
+    <div class="selection" id="detail-selection" hidden><strong id="detail-summary"></strong><small>Check live dates and rates on Rozenhaus.</small><small id="capacity-note" hidden></small></div>
+    <a class="primary" id="listing" target="_blank" rel="noopener noreferrer">Open Rozenhaus listing <svg class="icon" aria-hidden="true"><use href="#external"></use></svg></a>
+  </div>
+</dialog>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+  <symbol id="guests" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></symbol>
+  <symbol id="bath" viewBox="0 0 24 24"><path d="M3 13h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2Zm3 0V6a3 3 0 0 1 6 0M7 19l-1 2m11-2 1 2"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 3a4.5 4.5 0 0 1 6 0m-3 3h.01"/></symbol>
+  <symbol id="kitchen" viewBox="0 0 24 24"><path d="M5 3v6a3 3 0 0 0 6 0V3m-3 0v18m11 0V3a5 5 0 0 0-5 5v4h5"/></symbol>
+  <symbol id="bed" viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M5 10V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v4M3 15h18M12 7v3"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></symbol>
+  <symbol id="message" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-8 8 8.6 8.6 0 0 1-3.5-.75L4 20l1.25-4.25A8 8 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7"/></symbol>
+  <symbol id="pointer" viewBox="0 0 24 24"><path d="M5 3l14 11-7 .5-3 6Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.25 4.7 13a4.85 4.85 0 0 1 6.85-6.85l.45.45.45-.45A4.85 4.85 0 0 1 19.3 13Z"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+</svg>
+<script>
+/* Lenis 1.3.27
+The MIT License
+
+Copyright (c) 2024 darkroom.engineering
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+(function(){var e=`1.3.27`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.round(this.value)===Math.round(this.to)&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e));var p=class{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:p=.1,infinite:m=!1,orientation:h=`vertical`,gestureOrientation:g=h===`horizontal`?`both`:`vertical`,touchMultiplier:_=1,wheelMultiplier:v=1,autoResize:y=!0,prevent:b,virtualScroll:x,overscroll:S=!0,autoRaf:C=!1,anchors:w=!1,autoToggle:T=!1,allowNestedScroll:E=!1,__experimental__naiveDimensions:D=!1,naiveDimensions:O=D,stopInertiaOnNavigate:k=!1,respectReducedMotion:A=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,h===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),(!t||t===document.documentElement)&&(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:p,infinite:m,gestureOrientation:g,orientation:h,touchMultiplier:_,wheelMultiplier:v,autoResize:y,prevent:b,virtualScroll:x,overscroll:S,autoRaf:C,anchors:w,autoToggle:T,allowNestedScroll:E,naiveDimensions:O,stopInertiaOnNavigate:k,respectReducedMotion:A},this.dimensions=new s(t,n,{autoResize:y}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:_,wheelMultiplier:v}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))}destroy(){this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}if(this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)){this.reset();return}};onPointerDown=e=>{e.button===1&&this.reset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.reset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0;if(o||s)return;let c=r.composedPath();c=c.slice(0,c.indexOf(this.rootElement));let l=this.options.prevent,u=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(c.find(e=>e instanceof HTMLElement&&(typeof l==`function`&&l?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||u===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||u===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n}))))return;if(this.isStopped||this.isLocked){r.cancelable&&r.preventDefault();return}if(!(this.options.syncTouch&&i||this.options.smoothWheel&&a)){this.isScrolling=`native`,this.animate.stop(),r.lenisStopPropagation=!0;return}let d=n;this.options.gestureOrientation===`both`?d=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(d=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&n>0||this.animatedScroll===this.limit&&n<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let f=i&&this.options.syncTouch,p=i&&r.type===`touchend`;p&&(d=Math.sign(d)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+d,{programmatic:!1,...f?{lerp:p?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent){this._preventNextNativeScrollEvent=!1;return}if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.velocity!==0&&(this._resetVelocityTimeout=setTimeout(()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()},400))}};reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){if(this.isStopped){if(this.options.autoToggle){this.rootElement.style.removeProperty(`overflow`);return}this.internalStart()}}internalStart(){this.isStopped&&(this.reset(),this.isStopped=!1,this.emit())}stop(){if(!this.isStopped){if(this.options.autoToggle){this.rootElement.style.setProperty(`overflow`,`clip`);return}this.internalStop()}}internalStop(){this.isStopped||(this.reset(),this.isStopped=!0,this.emit())}raf=e=>{let t=e-(this.time||e);this.time=e,this.animate.advance(t*.001),this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))};scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this.isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);if(m===this.targetScroll){l?.(this),u?.(this);return}if(this.userData=p??{},r){this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()});return}a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.reset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}})}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)?!0:(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=p,globalThis.Lenis.prototype=p.prototype})();
+
+</script>
+<script>
+const apartments = [
+  { id: 221519, rating: '4.80', reviews: 18, title: 'Panoramic Penthouse', listing: 'Upscale 2BR Penthouse w/Panoramic View', guests: 6, bedrooms: 2, photo: 'KAKw8MFAYf99Gjq1KvSXdmg1D4Z-S-iAqpu8IfxD4TA-697ed0c0aba78', description: 'An open-plan penthouse with panoramic views and a full kitchen, a short walk from the Old Port.' },
+  { id: 194306, rating: '4.75', reviews: 24, title: 'Terrace Penthouse', listing: 'Penthouse 2BR Suite & Terrace | Walk to Old Port', guests: 4, bedrooms: 2, photo: 'SyKRmB8Y7HNioL7en-pIokDWtzlkcm1hLUfb5tBpbIE-697ed30960dd4', description: 'A two-bedroom suite with a terrace, a fully equipped kitchen and the Old Port within walking distance.' },
+  { id: 484984, rating: '4.60', reviews: 21, title: 'Historic Montréal Suite', listing: 'Historic Montreal 1BR Suite | Walk to Old Port', guests: 4, bedrooms: 1, photo: 'huyNdij35TG8e8Q9ET6gJJ6MT-lc8--TNKBSuzOVMYhs-6a94c53de2495', description: 'A bright one-bedroom loft with a full kitchen, Wi-Fi and self check-in near Quartier des Spectacles.' },
+  { id: 485001, rating: '4.35', reviews: 9, title: 'Prime Downtown Suite', listing: 'Prime Downtown Suite | Walk to Old Port', guests: 2, bedrooms: 0, photo: 'WmQvLvJp3m57aAiZa5iYFI6z6LBhDLOKI7hr572vnmE-69874cad9fa0d', description: 'A private studio with a full kitchen, fast Wi-Fi and self check-in, close to downtown cafés and the Old Port.' },
+  { id: 221520, rating: '4.75', reviews: 19, title: 'Panoramic Downtown Condo', listing: 'Luxury 2BR w/Panoramic View | Walk to Old Port', guests: 6, bedrooms: 2, photo: 'lmDbKaGHupEIvfbn71F3GL9ZVOmOgB--uSBynpWw-uZA-697ed0864e4e7', description: 'A two-bedroom condo with panoramic city views and a full kitchen near the Old Port.' },
+  { id: 221521, rating: '4.80', reviews: 26, title: 'Roze Penthouse Suite', listing: 'Roze 2BR Penthouse Suite | Central Downtown', guests: 6, bedrooms: 2, photo: 'N-A0fNwpav--ruvVxXkYyOWLZmA4glvUIKoTUVdOdUq4-697ed00f073ec', description: 'A centrally located two-bedroom penthouse with an open-plan living area and a full kitchen.' },
+  { id: 269335, rating: '4.70', reviews: 23, title: 'Downtown Two-Bedroom Loft', listing: 'Luxury 2BR Suite Downtown | Walk to Old-Port', guests: 4, bedrooms: 2, photo: 'XsLN2svB8zUX--SGhz--zPxLhYwpy9fx1b0--2vBQrdvm4-697ed0494ce55', description: 'An open-plan downtown loft with two bedrooms and a fully equipped kitchen.' },
+  { id: 361758, rating: '4.75', reviews: 2, title: 'Premium Terrace Penthouse', listing: 'Premium 2BR Penthouse | Panoramic Views | Terrace', guests: 6, bedrooms: 2, photo: 'bNTgbGtEwstvVYTNt-JGY1O983Qjedjdsnbkuies4Is-697ed0a40aafc', description: 'A two-bedroom penthouse with a terrace, panoramic views and space for six guests.' }
+];
+
+const byId = (id) => document.getElementById(id);
+const icon = (name) => '<svg class="icon" aria-hidden="true"><use href="#' + name + '"></use></svg>';
+const photo = (stay, width) => 'https://bookingenginecdn.hostaway.com/listing/56236-' + stay.id + '-' + stay.photo + '?format=webp&quality=80&v=2&width=' + width;
+const plural = (number, noun) => number + ' ' + noun + (number === 1 ? '' : 's');
+const chips = (stay) => '<span class="chip">' + icon('guests') + plural(stay.guests, 'guest') + '</span><span class="chip">' + icon('bed') + (stay.bedrooms ? plural(stay.bedrooms, 'bedroom') : 'Studio') + '</span>';
+
+const chatPanel = byId('chat-panel');
+const chatToggle = document.querySelector('.chat-toggle');
+const chat = chatToggle.parentElement;
+function setChatOpen(open) {
+  chatPanel.hidden = !open;
+  chatToggle.setAttribute('aria-expanded', String(open));
+  chatToggle.setAttribute('aria-label', open ? 'Close messages' : 'Message Rozenhaus');
+}
+chatToggle.addEventListener('click', () => setChatOpen(chatPanel.hidden));
+
+const heroObserver = new IntersectionObserver(([entry]) => {
+  const heroPassed = entry.boundingClientRect.bottom <= 0;
+  chat.hidden = !heroPassed;
+  if (!heroPassed) setChatOpen(false);
+});
+heroObserver.observe(document.querySelector('.hero'));
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !chatPanel.hidden && !byId('apartment').open) {
+    setChatOpen(false);
+    chatToggle.focus();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (!chatPanel.hidden && !chatToggle.parentElement.contains(event.target)) setChatOpen(false);
+});
+
+const menu = byId('site-menu');
+const menuToggle = document.querySelector('.menu-toggle');
+
+function setMenuOpen(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menu.classList.toggle('is-open', open);
+  menu.inert = !open;
+}
+
+menuToggle.addEventListener('click', () => setMenuOpen(menu.inert));
+document.addEventListener('click', (event) => {
+  if (!menu.inert && !menuToggle.contains(event.target) && !menu.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !menu.inert) {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+menu.addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  setMenuOpen(false);
+  if (link.hash === '#booking') byId('arrival').focus({ preventScroll: true });
+  if (link.hash === '#stays') byId('stays-heading').focus({ preventScroll: true });
+});
+
+const arrival = byId('arrival');
+const departure = byId('departure');
+const guests = byId('guests-count');
+const dialog = byId('apartment');
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let smoothScroll;
+
+function setScrollMotion() {
+  smoothScroll?.destroy();
+  smoothScroll = motionPreference.matches || !window.Lenis ? null : new window.Lenis({
+    autoRaf: true,
+    lerp: 0.14,
+    anchors: true
+  });
+}
+
+setScrollMotion();
+motionPreference.addEventListener('change', setScrollMotion);
+
+const sectionObserver = new IntersectionObserver((entries, observer) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    if (!motionPreference.matches && !target.matches(':focus-within')) target.classList.add('is-revealed');
+    observer.unobserve(target);
+  }
+}, { threshold: 0.12 });
+document.querySelectorAll('.section-head > *').forEach(element => sectionObserver.observe(element));
+
+let guestCountSelected = false;
+const formatter = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+const datePart = (name) => today.find((part) => part.type === name).value;
+const todayISO = ['year', 'month', 'day'].map(datePart).join('-');
+const nextDay = (date) => new Date(Date.parse(date) + 86400000).toISOString().slice(0, 10);
+const formatDate = (date) => formatter.format(new Date(date));
+arrival.min = todayISO;
+departure.min = nextDay(todayISO);
+
+function showError(message, field) {
+  byId('error').textContent = message;
+  byId('error').hidden = !message;
+  for (const input of [arrival, departure]) input.removeAttribute('aria-invalid');
+  if (field) {
+    field.setAttribute('aria-invalid', 'true');
+    field.focus();
+  }
+}
+
+function describeSelection() {
+  const dates = [arrival.value, departure.value].filter(Boolean).map(formatDate);
+  return [...(dates.length === 2 ? [dates.join(' – ')] : dates), plural(Number(guests.value), 'guest')].join(' · ');
+}
+
+function openApartment(stay) {
+  byId('detail-title').textContent = stay.listing;
+  byId('detail-copy').textContent = stay.description;
+  byId('detail-image').src = photo(stay, 1280);
+  byId('detail-image').alt = 'Interior of ' + stay.title;
+  const amenities = [['bath', '1 bathroom'], ['wifi', 'Wi-Fi'], ['kitchen', 'Full kitchen']];
+  byId('detail-chips').innerHTML = chips(stay) + amenities.map(([name, label]) => '<span class="chip">' + icon(name) + label + '</span>').join('');
+  byId('detail-rating').innerHTML = icon('star') + stay.rating + ' (' + stay.reviews + ')';
+  const detailLike = byId('detail-like');
+  detailLike.dataset.favoriteId = stay.id;
+  detailLike.setAttribute('aria-label', 'Favorite in details: ' + stay.title);
+  detailLike.setAttribute('aria-pressed', String(favorites.has(stay.id)));
+  detailLike.onclick = () => toggleFavorite(stay.id);
+  const listingURL = 'https://www.rozenhaus.com/listings/' + stay.id;
+  byId('listing').href = listingURL;
+  byId('detail-rate').href = listingURL;
+  byId('detail-summary').textContent = describeSelection();
+  const overCapacity = Number(guests.value) > stay.guests;
+  byId('detail-selection').hidden = !arrival.value && !departure.value && !guestCountSelected;
+  byId('capacity-note').textContent = 'This apartment sleeps up to ' + plural(stay.guests, 'guest') + '.';
+  byId('capacity-note').hidden = !overCapacity;
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+byId('apartment-count').textContent = plural(apartments.length, 'apartment');
+
+let openRating;
+
+function closeRating() {
+  openRating?.setAttribute('aria-expanded', 'false');
+  openRating = undefined;
+}
+
+window.addEventListener('scroll', closeRating, { passive: true });
+document.addEventListener('click', event => {
+  if (!event.target.closest('.card-rating-toggle')) closeRating();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeRating();
+});
+
+const favoritesKey = 'rozenhaus-favorites';
+const favorites = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(favoritesKey) || '[]');
+  if (Array.isArray(saved)) saved.forEach(id => favorites.add(id));
+} catch {
+  // Favorites still work for the current page when storage is unavailable.
+}
+
+function toggleFavorite(id) {
+  const liked = !favorites.has(id);
+  if (liked) favorites.add(id);
+  else favorites.delete(id);
+  document.querySelectorAll('[data-favorite-id="' + id + '"]').forEach(button => button.setAttribute('aria-pressed', String(liked)));
+  try {
+    localStorage.setItem(favoritesKey, JSON.stringify([...favorites]));
+  } catch {
+    // Keep the updated button state even if storage is unavailable.
+  }
+}
+
+for (const stay of apartments) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  const ratingLabel = 'Rated ' + stay.rating + ' out of 5 from ' + stay.reviews + ' reviews';
+  const ratingDetails = stay.rating + ' <span class="card-review-count">(' + stay.reviews + ')</span>';
+  card.innerHTML = '<div class="card-media"><img class="card-image" src="' + photo(stay, 640) + '" alt="Interior of ' + stay.title + '"><span class="card-rating card-rating-static" role="img" aria-label="' + ratingLabel + '">' + icon('star') + ratingDetails + '</span><button class="card-rating card-rating-toggle" type="button" aria-label="' + ratingLabel + '" aria-expanded="false" aria-controls="rating-' + stay.id + '">' + icon('star') + '<span class="rating-details" id="rating-' + stay.id + '">' + ratingDetails + '</span></button><button class="card-like" type="button" aria-label="Favorite: ' + stay.title + '" aria-pressed="' + favorites.has(stay.id) + '">' + icon('heart') + '</button></div><div class="card-body"><span class="area">' + icon('pin') + 'Downtown Montréal</span><h3>' + stay.title + '</h3><div class="chips">' + chips(stay) + '</div><button class="view" type="button" aria-label="View apartment: ' + stay.title + '">View apartment ' + icon('arrow') + '</button></div>';
+  const ratingToggle = card.querySelector('.card-rating-toggle');
+  ratingToggle.addEventListener('click', () => {
+    const shouldOpen = openRating !== ratingToggle;
+    closeRating();
+    if (shouldOpen) {
+      openRating = ratingToggle;
+      ratingToggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+  const like = card.querySelector('.card-like');
+  like.dataset.favoriteId = stay.id;
+  like.addEventListener('click', () => toggleFavorite(stay.id));
+  card.querySelector('.view').addEventListener('click', () => openApartment(stay));
+  byId('apartments').append(card);
+  sectionObserver.observe(card);
+}
+
+const tutorialKey = 'rozenhaus-card-tutorial';
+const firstCard = document.querySelector('.card');
+const mobileTutorial = matchMedia('(max-width: 600px) and (prefers-reduced-motion: no-preference)');
+let tutorialSeen = false;
+try {
+  tutorialSeen = localStorage.getItem(tutorialKey) === 'shown';
+} catch {
+  // The tutorial can still run once during this page visit.
+}
+
+if (!tutorialSeen && firstCard && mobileTutorial.matches) {
+  const hints = ['star', 'view'].map(target => {
+    const hint = document.createElement('span');
+    hint.className = 'tap-hint tap-hint-' + target;
+    hint.setAttribute('aria-hidden', 'true');
+    hint.innerHTML = icon('pointer');
+    return hint;
+  });
+  firstCard.querySelector('.card-media').append(hints[0]);
+  firstCard.append(hints[1]);
+
+  const tutorialObserver = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .85 || !mobileTutorial.matches) return;
+    tutorialObserver.disconnect();
+    firstCard.classList.add('is-teaching');
+    try {
+      localStorage.setItem(tutorialKey, 'shown');
+    } catch {
+      // The disconnected observer prevents replays on this visit.
+    }
+  }, { threshold: .85 });
+
+  const finishTutorial = () => firstCard.classList.remove('is-teaching');
+  hints[1].addEventListener('animationend', finishTutorial, { once: true });
+  firstCard.addEventListener('click', finishTutorial, { once: true });
+  tutorialObserver.observe(firstCard);
+}
+
+arrival.addEventListener('input', () => {
+  departure.min = nextDay(arrival.value && arrival.value >= todayISO ? arrival.value : todayISO);
+});
+guests.addEventListener('change', () => { guestCountSelected = true; });
+byId('booking').addEventListener('input', () => {
+  showError('');
+  byId('selection').hidden = true;
+});
+byId('booking').addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!arrival.value || arrival.value < todayISO) return showError('Choose a check-in date from today onward.', arrival);
+  if (!departure.value || departure.value <= arrival.value) return showError('Choose a check-out date after check-in.', departure);
+  showError('');
+  byId('summary').textContent = describeSelection();
+  byId('selection').hidden = false;
+  byId('stays-heading').focus({ preventScroll: true });
+  if (smoothScroll) smoothScroll.scrollTo(byId('stays'));
+  else byId('stays').scrollIntoView();
+});
+
+dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => {
+  if (event.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+});
+</script>
+</body>
+</html>
