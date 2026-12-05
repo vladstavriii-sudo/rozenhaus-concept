@@ -124,6 +124,9 @@ html.lenis{scroll-behavior:auto}
   .booking:focus-within{animation:none}
   @keyframes hero-word-in{from{opacity:0;transform:translateY(.3em);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
   @keyframes hero-copy-in{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  @media(max-width:600px){
+    .card.is-awaiting-reveal:not(:focus-within){opacity:0}
+  }
   .stays .is-revealed:not(:focus-within){animation:section-enter .68s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms) both}
   .section-head > :nth-child(2){--reveal-delay:65ms}
   .card:nth-child(4n+2){--reveal-delay:65ms}
@@ -384,6 +387,7 @@ motionPreference.addEventListener('change', setScrollMotion);
 const sectionObserver = new IntersectionObserver((entries, observer) => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
+    target.classList.remove('is-awaiting-reveal');
     if (!motionPreference.matches && !target.matches(':focus-within')) target.classList.add('is-revealed');
     observer.unobserve(target);
   }
@@ -480,7 +484,7 @@ function toggleFavorite(id) {
 
 for (const stay of apartments) {
   const card = document.createElement('article');
-  card.className = 'card';
+  card.className = 'card is-awaiting-reveal';
   const ratingLabel = 'Rated ' + stay.rating + ' out of 5 from ' + stay.reviews + ' reviews';
   const ratingDetails = stay.rating + ' <span class="card-review-count">(' + stay.reviews + ')</span>';
   card.innerHTML = '<div class="card-media"><img class="card-image" src="' + photo(stay, 640) + '" alt="Interior of ' + stay.title + '"><span class="card-rating card-rating-static" role="img" aria-label="' + ratingLabel + '">' + icon('star') + ratingDetails + '</span><button class="card-rating card-rating-toggle" type="button" aria-label="' + ratingLabel + '" aria-expanded="false" aria-controls="rating-' + stay.id + '">' + icon('star') + '<span class="rating-details" id="rating-' + stay.id + '">' + ratingDetails + '</span></button><button class="card-like" type="button" aria-label="Favorite: ' + stay.title + '" aria-pressed="' + favorites.has(stay.id) + '">' + icon('heart') + '</button></div><div class="card-body"><span class="area">' + icon('pin') + 'Downtown Montréal</span><h3>' + stay.title + '</h3><div class="chips">' + chips(stay) + '</div><button class="view" type="button" aria-label="View apartment: ' + stay.title + '">View apartment ' + icon('arrow') + '</button></div>';
